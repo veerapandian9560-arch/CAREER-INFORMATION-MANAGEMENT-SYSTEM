@@ -1,0 +1,233 @@
+import javax.swing.*;
+import java.awt.*;
+import java.util.HashMap;
+
+public class CareerInformationManagementSystem {
+    static HashMap<String, String> users = new HashMap<>();
+    static HashMap<String, String> careerData = new HashMap<>();
+
+    public static void main(String[] args) {
+        users.put("admin", "12345");
+        careerData.put("Software Engineer", "₹60,000 per month");
+        careerData.put("Data Analyst", "₹50,000 per month");
+        careerData.put("Doctor", "₹80,000 per month");
+        careerData.put("Teacher", "₹35,000 per month");
+        careerData.put("Civil Engineer", "₹55,000 per month");
+        showLoginPage();
+    }
+    public static void showLoginPage() {
+        JFrame loginFrame = new JFrame("CIMS - Login");
+        loginFrame.setSize(400, 300);
+        loginFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        loginFrame.setLayout(null);
+
+        JLabel lblTitle = new JLabel("Career Information Management System", SwingConstants.CENTER);
+        lblTitle.setFont(new Font("Arial", Font.BOLD, 15));
+        lblTitle.setBounds(20, 20, 350, 25);
+        loginFrame.add(lblTitle);
+
+        JLabel lblUser = new JLabel("Username:");
+        lblUser.setBounds(60, 80, 80, 25);
+        JTextField txtUser = new JTextField();
+        txtUser.setBounds(150, 80, 180, 25);
+        loginFrame.add(lblUser);
+        loginFrame.add(txtUser);
+
+        JLabel lblPass = new JLabel("Password:");
+        lblPass.setBounds(60, 120, 80, 25);
+        JPasswordField txtPass = new JPasswordField();
+        txtPass.setBounds(150, 120, 180, 25);
+        loginFrame.add(lblPass);
+        loginFrame.add(txtPass);
+
+        JButton btnLogin = new JButton("Login");
+        btnLogin.setBounds(80, 180, 100, 30);
+        JButton btnSignup = new JButton("Sign Up");
+        btnSignup.setBounds(220, 180, 100, 30);
+        loginFrame.add(btnLogin);
+        loginFrame.add(btnSignup);
+
+        btnLogin.addActionListener(e -> {
+            String username = txtUser.getText().trim();
+            String password = new String(txtPass.getPassword()).trim();
+
+            if (username.isEmpty() || password.isEmpty()) {
+                JOptionPane.showMessageDialog(loginFrame, "Please fill all fields.");
+                return;
+            }
+
+            if (users.containsKey(username) && users.get(username).equals(password)) {
+                JOptionPane.showMessageDialog(loginFrame, "Login Successful! Welcome, " + username + "!");
+                loginFrame.dispose();
+                showHomePage(username);
+            } else {
+                JOptionPane.showMessageDialog(loginFrame, "Invalid username or password.");
+            }
+        });
+
+        btnSignup.addActionListener(e -> {
+            loginFrame.dispose();
+            showSignupPage();
+        });
+
+        loginFrame.setVisible(true);
+    }
+    public static void showSignupPage() {
+        JFrame signupFrame = new JFrame("CIMS - Sign Up");
+        signupFrame.setSize(400, 300);
+        signupFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        signupFrame.setLayout(null);
+
+        JLabel lblTitle = new JLabel("Create New Account", SwingConstants.CENTER);
+        lblTitle.setFont(new Font("Arial", Font.BOLD, 16));
+        lblTitle.setBounds(50, 20, 300, 25);
+        signupFrame.add(lblTitle);
+
+        JLabel lblUser = new JLabel("New Username:");
+        lblUser.setBounds(60, 80, 100, 25);
+        JTextField txtUser = new JTextField();
+        txtUser.setBounds(170, 80, 150, 25);
+        signupFrame.add(lblUser);
+        signupFrame.add(txtUser);
+
+        JLabel lblPass = new JLabel("Password:");
+        lblPass.setBounds(60, 120, 100, 25);
+        JPasswordField txtPass = new JPasswordField();
+        txtPass.setBounds(170, 120, 150, 25);
+        signupFrame.add(lblPass);
+        signupFrame.add(txtPass);
+
+        JButton btnRegister = new JButton("Register");
+        btnRegister.setBounds(90, 180, 100, 30);
+        JButton btnBack = new JButton("Back");
+        btnBack.setBounds(210, 180, 100, 30);
+        signupFrame.add(btnRegister);
+        signupFrame.add(btnBack);
+
+        btnRegister.addActionListener(e -> {
+            String username = txtUser.getText().trim();
+            String password = new String(txtPass.getPassword()).trim();
+
+            if (username.isEmpty() || password.isEmpty()) {
+                JOptionPane.showMessageDialog(signupFrame, "All fields are required!");
+                return;
+            }
+
+            if (users.containsKey(username)) {
+                JOptionPane.showMessageDialog(signupFrame, "Username already exists!");
+            } else {
+                users.put(username, password);
+                JOptionPane.showMessageDialog(signupFrame, "Account created successfully!");
+                signupFrame.dispose();
+                showLoginPage();
+            }
+        });
+
+        btnBack.addActionListener(e -> {
+            signupFrame.dispose();
+            showLoginPage();
+        });
+
+        signupFrame.setVisible(true);
+    }
+    public static void showHomePage(String username) {
+        JFrame frame = new JFrame("CIMS - Home (" + username + ")");
+        frame.setSize(600, 500);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setLayout(new BorderLayout());
+
+        // Header
+        JPanel header = new JPanel();
+        header.setBackground(new Color(70, 130, 180));
+        JLabel lbl = new JLabel("Career Information Management System (CIMS)", SwingConstants.CENTER);
+        lbl.setFont(new Font("Arial", Font.BOLD, 16));
+        lbl.setForeground(Color.WHITE);
+        header.add(lbl);
+
+        // Info text (updated with your content)
+        JTextArea info = new JTextArea();
+        info.setEditable(false);
+        info.setBackground(new Color(245, 245, 245));
+        info.setFont(new Font("Arial", Font.PLAIN, 14));
+        info.setLineWrap(true);
+        info.setWrapStyleWord(true);
+
+        info.setText(
+                "🎯 Welcome, " + username + "!\n\n"
+                + "Deciding on a career path can feel overwhelming because there are so many options available. "
+                + "Remember that career exploration is an ongoing process, not a one-off event. Luckily, job seekers "
+                + "have access to abundant information at their fingertips. It all begins with career exploration websites.\n\n"
+                + "Whether you're a recent graduate or an experienced professional looking for a change, having access "
+                + "to resources is vital. We've created this guide to the best websites for career exploration to help you out. "
+                + "Get ready to explore their incredible features and discover which site suits you best.\n\n"
+                + "Use the buttons below to manage and explore career information:\n"
+                + "• View all career details\n"
+                + "• Add new career data\n"
+                + "• Search for specific careers\n\n"
+                + "Developed By: Rajamurugan\nVersion: 1.0 | Year: 2025"
+        );
+
+        // Buttons
+        JPanel buttonPanel = new JPanel();
+        buttonPanel.setLayout(new GridLayout(2, 2, 15, 15));
+        buttonPanel.setBorder(BorderFactory.createEmptyBorder(10, 50, 10, 50));
+
+        JButton btnView = new JButton("View Careers");
+        JButton btnAdd = new JButton("Add Career");
+        JButton btnSearch = new JButton("Search Career");
+        JButton btnAbout = new JButton("About System");
+        buttonPanel.add(btnView);
+        buttonPanel.add(btnAdd);
+        buttonPanel.add(btnSearch);
+        buttonPanel.add(btnAbout);
+
+        // Action listeners
+        btnView.addActionListener(e -> {
+            StringBuilder infoText = new StringBuilder("Career Information:\n\n");
+            for (String career : careerData.keySet()) {
+                infoText.append(career)
+                        .append(" - Basic Salary: ")
+                        .append(careerData.get(career))
+                        .append("\n");
+            }
+            JOptionPane.showMessageDialog(frame, infoText.toString(), "Career Information", JOptionPane.INFORMATION_MESSAGE);
+        });
+
+        btnAdd.addActionListener(e -> {
+            String career = JOptionPane.showInputDialog(frame, "Enter career name:");
+            if (career != null && !career.trim().isEmpty()) {
+                String salary = JOptionPane.showInputDialog(frame, "Enter basic salary for " + career + ":");
+                if (salary != null && !salary.trim().isEmpty()) {
+                    careerData.put(career.trim(), salary.trim());
+                    JOptionPane.showMessageDialog(frame, "Career added successfully!");
+                }
+            }
+        });
+
+        btnSearch.addActionListener(e -> {
+            String search = JOptionPane.showInputDialog(frame, "Enter career name to search:");
+            if (search != null && !search.trim().isEmpty()) {
+                String salary = careerData.get(search.trim());
+                if (salary != null) {
+                    JOptionPane.showMessageDialog(frame, "Career: " + search + "\nSalary: " + salary,
+                            "Career Found", JOptionPane.INFORMATION_MESSAGE);
+                } else {
+                    JOptionPane.showMessageDialog(frame, "Career not found.", "Not Found", JOptionPane.WARNING_MESSAGE);
+                }
+            }
+        });
+
+        btnAbout.addActionListener(e -> {
+            JOptionPane.showMessageDialog(frame,
+                    "Career Information Management System (CIMS)\n\n"
+                            + "Developed by: Rajamurugan\n"
+                            + "Version: 1.0\nYear: 2025",
+                    "About System", JOptionPane.INFORMATION_MESSAGE);
+        });
+
+        frame.add(header, BorderLayout.NORTH);
+        frame.add(new JScrollPane(info), BorderLayout.CENTER);
+        frame.add(buttonPanel, BorderLayout.SOUTH);
+        frame.setVisible(true);
+    }
+}
